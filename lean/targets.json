@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082725-7005-ThresholdMasterIdentityDegreeMatrix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The master-identity criterion proposes that a graph matrix is always integral and spectrally determines connected threshold graphs exactly when it has an affine expression in the ordinary Laplacian and the all-ones matrix. Does this criterion hold for the diagonal degree matrix \\(\\operatorname{Deg}(G)\\)?\n\nMore precisely, are the following two assertions equivalent?\n\n1. For every finite connected threshold graph \\(G\\), all eigenvalues of \\(\\operatorname{Deg}(G)\\) are integers. Whenever two finite connected threshold graphs \\(G\\) and \\(H\\) have equal degree-matrix spectra with multiplicities, they are isomorphic.\n2. For every finite connected threshold graph \\(G\\), there exist real scalars \\(\\alpha,\\beta,\\gamma\\) such that\n   \\[\n   \\operatorname{Deg}(G)=\\alpha L(G)+\\beta J+\\gamma I.\n   \\]\n   The scalars may depend on \\(G\\).",
+          "title": "Manna–Mandal–Tura Conjecture 13.9 on the Master-Identity Criterion for Threshold Graphs (Degree Matrix Case)",
+          "value": "The degree-matrix case tests the proposed common explanation for integral spectra and spectral determination. A counterexample in this case decides the necessity direction of the general conjecture."
+        },
+        "zh": {
+          "statement": "主恒等式判据猜想，图矩阵在所有连通阈值图上均为整谱且其谱能够确定图的同构类，当且仅当该矩阵可以表示为关于普通拉普拉斯矩阵和全一矩阵的仿射表达式。这个判据对对角度矩阵 \\(\\operatorname{Deg}(G)\\) 成立吗？\n\n具体而言，下面两个断言是否等价？\n\n1. 对每个有限连通阈值图 \\(G\\)，\\(\\operatorname{Deg}(G)\\) 的所有特征值都是整数。若两个有限连通阈值图 \\(G\\) 和 \\(H\\) 的度矩阵谱相同，且计入重数，则两图同构。\n2. 对每个有限连通阈值图 \\(G\\)，存在实数 \\(\\alpha,\\beta,\\gamma\\) 使得\n   \\[\n   \\operatorname{Deg}(G)=\\alpha L(G)+\\beta J+\\gamma I.\n   \\]\n   这些系数可以随 \\(G\\) 变化。",
+          "title": "Manna–Mandal–Tura 猜想 13.9：阈值图的主恒等式判据（度矩阵情形）",
+          "value": "度矩阵情形检验猜想提出的机制能否同时解释整谱性和谱确定性。该情形的一个反例即可判定一般猜想的必要性方向。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "§13.4, Conjecture 13.9 (Master-identity criterion), printed and PDF p. 18, specialized to the diagonal degree matrix defined in §2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Chvátal and Hammer supply the classical degree-multiset reconstruction. The pinned TrureTuring declaration proves the negation of the degree-matrix instance of the criterion using the three-vertex path, thereby refuting the necessity direction of Conjecture 13.9.",
+        "revision": "02377f1b92b67190011c9c344d85df7bf8d4e52f",
+        "sha256": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b"
+      },
+      "state": "preparing",
+      "target_digest": "55efd48a268af8f7fc55ff47106488d45f72ebfe113ab91481b71a4ba9b9c5e5"
+    }
+  }
 }
