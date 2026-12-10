@@ -24,6 +24,30 @@
           "value": "度矩阵情形检验猜想提出的机制能否同时解释整谱性和谱确定性。该情形的一个反例即可判定一般猜想的必要性方向。"
         }
       },
+      "review": {
+        "boundary_cases": "The creation index counts additions from a singleton, so a singleton is included and the empty type cannot have a creation witness. Disconnected intermediates are allowed during construction. Connectedness applies to the finished graphs, and the diagonal characteristic polynomial splits over ℝ even with repeated degrees.",
+        "correspondence": {
+          "conclusion": "The target asks whether the conjunction of universal integrality and universal spectral determination is equivalent to existence of a real affine coefficient triple for every graph in the connected threshold class.",
+          "correspondence": "The three quantified Lean blocks respectively express real roots equal to integer casts, equal root multisets implying a graph isomorphism, and a matrix equality with graph-specific real coefficients. The conjunction and the outer biconditional match the two assertions in the frozen manuscript.",
+          "definitions": "Section 1 gives singleton-based isolated or dominating additions. Section 2 fixes the connected convention and identifies Deg, A and L = Deg − A. The target builds the creation graph up to isomorphism and uses the real characteristic-root multiset of Deg, the all-ones matrix and the identity matrix.",
+          "hypotheses": "Every spectral and affine assertion ranges over finite simple undirected connected threshold graphs. In the determination assertion the two graphs have independent vertex types, and both have the threshold and connected hypotheses. Finiteness and decidability provide finite matrix indices and adjacency entries.",
+          "reviewer": "site-review-gxB3G3zk0-buVeFK7-4BW2P1YPTDaiHsMa1H_d7Q7nE",
+          "scope": "This is the degree-matrix specialization of the survey authors’ Conjecture 13.9. The broader request for a structural predictor of spectral determination, Open Problem 15.6 on p. 21, is a distinct question. The cited subsequent formal disproof of the specialization defeats the necessity direction of the general proposal.",
+          "source_statement": "Conjecture 13.9 in Section 13.4, p. 18, states a biconditional for a graph matrix M(G). The frozen manuscript specializes it to the diagonal degree matrix named in Section 2, p. 4, and spells out both sides over the connected class."
+        },
+        "dependencies": "The target imports Mathlib. It uses its simple graphs, finiteness, graph isomorphisms, real graph matrices and characteristic roots. The target defines creation, its threshold predicate and the all-ones matrix locally. The fixed TrureTuring import belongs to the proposed disproof.",
+        "domains": "The target uses base-universe finite types, which represent finite graphs by relabeling with finite ordinals. SimpleGraph gives symmetric loopless adjacency. The scalar and eigenvalue domain is ℝ, and the integrality witnesses lie in ℤ.",
+        "evidence": {
+          "audit_sha256": "15320011afe57bfacd888afa02d78277845545140bf36535d57310923f3d3c25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3939c34d5afa25859094185b54ca5c4c54f9a0406b5ec66e7ebfc8513418f83b"
+        },
+        "nonvacuity": "The singleton and the connected three-vertex path are examples in the quantified class. Spectral equality is attained by comparing any class member with itself, and the affine assertion has an actual matrix equation to satisfy even on graphs of order three.",
+        "preparer": "site-publication-02377f1b92b67190011c9c344d85df7bf8d4e52f",
+        "reviewer": "site-review-gxB3G3zk0-buVeFK7-4BW2P1YPTDaiHsMa1H_d7Q7nE",
+        "source_sha256": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b",
+        "target_digest": "55efd48a268af8f7fc55ff47106488d45f72ebfe113ab91481b71a4ba9b9c5e5"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "02377f1b92b67190011c9c344d85df7bf8d4e52f",
         "sha256": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55efd48a268af8f7fc55ff47106488d45f72ebfe113ab91481b71a4ba9b9c5e5"
     }
   }
