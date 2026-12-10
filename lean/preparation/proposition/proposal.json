@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple and undirected.",
+      "id": "finite-simple-domain",
+      "lean_fragment": "  ((∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∀ x ∈ ThresholdMasterIdentity.degreeSpectrum G, ∃ z : ℤ, x = (z : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A threshold graph is obtained, up to isomorphism, by starting with one vertex and repeatedly adjoining either an isolated vertex or a vertex adjacent to all existing vertices.",
+      "id": "threshold-creation",
+      "lean_fragment": "def ThresholdMasterIdentity.extend {n : ℕ} (b : Bool)\n    (G : SimpleGraph (Fin n)) : SimpleGraph (Fin (n + 1)) where\n  Adj := Fin.cases (Fin.cases False (fun _ => b = true))\n    (fun i => Fin.cases (b = true) (G.Adj i))\n  symm := by\n    constructor\n    intro i j\n    refine Fin.cases ?_ (fun i => ?_) i <;>\n      refine Fin.cases ?_ (fun j => ?_) j\n    · exact id\n    · exact id\n    · exact id\n    · exact G.symm.symm i j\n  loopless := by\n    constructor\n    intro i\n    refine Fin.cases ?_ (fun i => ?_) i\n    · exact id\n    · exact G.irrefl\n\ndef ThresholdMasterIdentity.Creation.graph :\n    {n : ℕ} → ThresholdMasterIdentity.Creation n → SimpleGraph (Fin (n + 1))\n  | _, .singleton => ⊥\n  | _, .adjoin b c => ThresholdMasterIdentity.extend b c.graph\n\ndef ThresholdMasterIdentity.isThreshold {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ (n : ℕ) (c : ThresholdMasterIdentity.Creation n), Nonempty (G ≃g c.graph)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(\\operatorname{Deg}(G)=\\operatorname{diag}(\\deg_G(v):v\\in V(G))\\), \\(L(G)=\\operatorname{Deg}(G)-A(G)\\) for the ordinary Laplacian with adjacency matrix \\(A(G)\\), \\(J\\) for the all-ones matrix and \\(I\\) for the identity matrix.",
+      "id": "matrix-notation",
+      "lean_fragment": "    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∃ α β γ : ℝ, G.degMatrix ℝ =\n          α • G.lapMatrix ℝ + β • ThresholdMasterIdentity.allOnes V +\n            γ • (1 : Matrix V V ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spectrum of the real diagonal degree matrix is the multiset of real roots of its characteristic polynomial.",
+      "id": "root-multiset",
+      "lean_fragment": "noncomputable def ThresholdMasterIdentity.degreeSpectrum {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Multiset ℝ :=\n  (G.degMatrix ℝ).charpoly.roots",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite connected threshold graph \\(G\\), all eigenvalues of \\(\\operatorname{Deg}(G)\\) are integers.",
+      "id": "integrality",
+      "lean_fragment": "  ((∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∀ x ∈ ThresholdMasterIdentity.degreeSpectrum G, ∃ z : ℤ, x = (z : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever two finite connected threshold graphs \\(G\\) and \\(H\\) have equal degree-matrix spectra with multiplicities, they are isomorphic.",
+      "id": "spectral-determination",
+      "lean_fragment": "    (∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n      (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ThresholdMasterIdentity.isThreshold H → H.Connected →\n          ThresholdMasterIdentity.degreeSpectrum G = ThresholdMasterIdentity.degreeSpectrum H →\n            Nonempty (G ≃g H))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every finite connected threshold graph \\(G\\), there exist real scalars \\(\\alpha,\\beta,\\gamma\\) such that\n   \\[\n   \\operatorname{Deg}(G)=\\alpha L(G)+\\beta J+\\gamma I.\n   \\]\n   The scalars may depend on \\(G\\).",
+      "id": "affine-form",
+      "lean_fragment": "    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∃ α β γ : ℝ, G.degMatrix ℝ =\n          α • G.lapMatrix ℝ + β • ThresholdMasterIdentity.allOnes V +\n            γ • (1 : Matrix V V ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, are the following two assertions equivalent?",
+      "id": "biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ((∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∀ x ∈ ThresholdMasterIdentity.degreeSpectrum G, ∃ z : ℤ, x = (z : ℝ)) ∧\n    (∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n      (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ThresholdMasterIdentity.isThreshold H → H.Connected →\n          ThresholdMasterIdentity.degreeSpectrum G = ThresholdMasterIdentity.degreeSpectrum H →\n            Nonempty (G ≃g H))) ↔\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∃ α β γ : ℝ, G.degMatrix ℝ =\n          α • G.lapMatrix ℝ + β • ThresholdMasterIdentity.allOnes V +\n            γ • (1 : Matrix V V ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02377f1b92b67190011c9c344d85df7bf8d4e52f",
+  "reading": {
+    "en": {
+      "contribution": "This registration isolates the degree-matrix instance with a standalone Lean target. It specifies equality of characteristic-root multisets for two independently indexed graphs and permits one real coefficient triple per graph. The pinned disproof establishes integrality and determination on the class and uses the connected three-vertex path to rule out the affine identity.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura state Conjecture 13.9 in arXiv:2610.22838v1, p. 18. Chvátal and Hammer supply classical threshold-graph degree reconstruction, as credited in the fixed Lean source and cited as reference [21] of the survey. The pinned TrureTuring theorem supplies the later formal disproof of the degree-matrix instance.",
+      "motivation": "Section 13.4 of the survey proposes a common explanation for two properties of graph matrices on connected threshold graphs: integrality of every spectrum and determination of the graph from that spectrum. The degree matrix from Section 2 tests whether these two properties force an affine expression in the Laplacian, the all-ones matrix and the identity.",
+      "statement": "The master-identity criterion proposes that a graph matrix is always integral and spectrally determines connected threshold graphs exactly when it has an affine expression in the ordinary Laplacian and the all-ones matrix. Does this criterion hold for the diagonal degree matrix \\(\\operatorname{Deg}(G)\\)?\n\nMore precisely, are the following two assertions equivalent?\n\n1. For every finite connected threshold graph \\(G\\), all eigenvalues of \\(\\operatorname{Deg}(G)\\) are integers. Whenever two finite connected threshold graphs \\(G\\) and \\(H\\) have equal degree-matrix spectra with multiplicities, they are isomorphic.\n2. For every finite connected threshold graph \\(G\\), there exist real scalars \\(\\alpha,\\beta,\\gamma\\) such that\n   \\[\n   \\operatorname{Deg}(G)=\\alpha L(G)+\\beta J+\\gamma I.\n   \\]\n   The scalars may depend on \\(G\\).",
+      "title": "Manna–Mandal–Tura Conjecture 13.9 on the Master-Identity Criterion for Threshold Graphs (Degree Matrix Case)"
+    },
+    "zh": {
+      "contribution": "本站将猜想的度矩阵特例固定为独立的 Lean 命题。谱比较保留特征根重数，两个图的顶点类型可以独立选取，右侧允许系数随图变化。引用定理在全图类上建立整谱性与谱确定性，并以连通的三顶点路径排除仿射式。",
+      "credit": "Pallabi Manna、Santanu Mandal 和 Fernando C. Tura 在 arXiv:2610.22838v1 第 18 页提出猜想 13.9。固定 Lean 原件将阈值图的经典度数重构归于 Chvátal 和 Hammer，对应综述参考文献 [21]。TrureTuring 固定提交中的定理给出了度矩阵特例的形式化否证。",
+      "motivation": "论文第 13.4 节针对连通阈值图提出了整谱性与谱确定性的共同解释。取第 2 节定义的度矩阵，可以检验这两种谱性质是否迫使矩阵由普通拉普拉斯矩阵、全一矩阵和单位矩阵组成。每张图允许有自己的一组三个系数。",
+      "statement": "主恒等式判据猜想，图矩阵在所有连通阈值图上均为整谱且其谱能够确定图的同构类，当且仅当该矩阵可以表示为关于普通拉普拉斯矩阵和全一矩阵的仿射表达式。这个判据对对角度矩阵 \\(\\operatorname{Deg}(G)\\) 成立吗？\n\n具体而言，下面两个断言是否等价？\n\n1. 对每个有限连通阈值图 \\(G\\)，\\(\\operatorname{Deg}(G)\\) 的所有特征值都是整数。若两个有限连通阈值图 \\(G\\) 和 \\(H\\) 的度矩阵谱相同，且计入重数，则两图同构。\n2. 对每个有限连通阈值图 \\(G\\)，存在实数 \\(\\alpha,\\beta,\\gamma\\) 使得\n   \\[\n   \\operatorname{Deg}(G)=\\alpha L(G)+\\beta J+\\gamma I.\n   \\]\n   这些系数可以随 \\(G\\) 变化。",
+      "title": "Manna–Mandal–Tura 猜想 13.9：阈值图的主恒等式判据（度矩阵情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082725-7005-ThresholdMasterIdentityDegreeMatrix",
+  "review_scope": {
+    "boundary_cases": "The creation index counts additions from a singleton, so a singleton is included and the empty type cannot have a creation witness. Disconnected intermediates are allowed during construction. Connectedness applies to the finished graphs, and the diagonal characteristic polynomial splits over ℝ even with repeated degrees.",
+    "correspondence": {
+      "conclusion": "The target asks whether the conjunction of universal integrality and universal spectral determination is equivalent to existence of a real affine coefficient triple for every graph in the connected threshold class.",
+      "correspondence": "The three quantified Lean blocks respectively express real roots equal to integer casts, equal root multisets implying a graph isomorphism, and a matrix equality with graph-specific real coefficients. The conjunction and the outer biconditional match the two assertions in the frozen manuscript.",
+      "definitions": "Section 1 gives singleton-based isolated or dominating additions. Section 2 fixes the connected convention and identifies Deg, A and L = Deg − A. The target builds the creation graph up to isomorphism and uses the real characteristic-root multiset of Deg, the all-ones matrix and the identity matrix.",
+      "hypotheses": "Every spectral and affine assertion ranges over finite simple undirected connected threshold graphs. In the determination assertion the two graphs have independent vertex types, and both have the threshold and connected hypotheses. Finiteness and decidability provide finite matrix indices and adjacency entries.",
+      "reviewer": "site-review-gxB3G3zk0-buVeFK7-4BW2P1YPTDaiHsMa1H_d7Q7nE",
+      "scope": "This is the degree-matrix specialization of the survey authors’ Conjecture 13.9. The broader request for a structural predictor of spectral determination, Open Problem 15.6 on p. 21, is a distinct question. The cited subsequent formal disproof of the specialization defeats the necessity direction of the general proposal.",
+      "source_statement": "Conjecture 13.9 in Section 13.4, p. 18, states a biconditional for a graph matrix M(G). The frozen manuscript specializes it to the diagonal degree matrix named in Section 2, p. 4, and spells out both sides over the connected class."
+    },
+    "dependencies": "The target imports Mathlib. It uses its simple graphs, finiteness, graph isomorphisms, real graph matrices and characteristic roots. The target defines creation, its threshold predicate and the all-ones matrix locally. The fixed TrureTuring import belongs to the proposed disproof.",
+    "domains": "The target uses base-universe finite types, which represent finite graphs by relabeling with finite ordinals. SimpleGraph gives symmetric loopless adjacency. The scalar and eigenvalue domain is ℝ, and the integrality witnesses lie in ℤ.",
+    "nonvacuity": "The singleton and the connected three-vertex path are examples in the quantified class. Spectral equality is attained by comparing any class member with itself, and the affine assertion has an actual matrix equation to satisfy even on graphs of order three.",
+    "preparer": "site-publication-02377f1b92b67190011c9c344d85df7bf8d4e52f",
+    "reviewer": "site-review-gxB3G3zk0-buVeFK7-4BW2P1YPTDaiHsMa1H_d7Q7nE",
+    "source_sha256": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b",
+    "target_digest": "55efd48a268af8f7fc55ff47106488d45f72ebfe113ab91481b71a4ba9b9c5e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "§13.4, Conjecture 13.9 (Master-identity criterion), printed and PDF p. 18, specialized to the diagonal degree matrix defined in §2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Chvátal and Hammer supply the classical degree-multiset reconstruction. The pinned TrureTuring declaration proves the negation of the degree-matrix instance of the criterion using the three-vertex path, thereby refuting the necessity direction of Conjecture 13.9.",
+    "revision": "02377f1b92b67190011c9c344d85df7bf8d4e52f",
+    "sha256": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b"
+  },
+  "source_digest": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b",
+  "sources": {
+    "README.md": {
+      "sha256": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nManna–Mandal–Tura, arXiv:2610.22838v1, Conjecture 13.9,\nspecialized to the diagonal degree matrix.\nThe creation model follows TrureTuring revision\n1161e97e2525bf5f234321685d4420c8c52f30a4 (Apache-2.0).\n-/\n\nopen SimpleGraph\n\n/-- The index counts the additions after the initial vertex. -/\ninductive ThresholdMasterIdentity.Creation : ℕ → Type\n  | singleton : ThresholdMasterIdentity.Creation 0\n  | adjoin {n : ℕ} (universal : Bool) (previous : ThresholdMasterIdentity.Creation n) :\n      ThresholdMasterIdentity.Creation (n + 1)\n\n/-- Put the new vertex at zero and shift the previous labels. -/\ndef ThresholdMasterIdentity.extend {n : ℕ} (b : Bool)\n    (G : SimpleGraph (Fin n)) : SimpleGraph (Fin (n + 1)) where\n  Adj := Fin.cases (Fin.cases False (fun _ => b = true))\n    (fun i => Fin.cases (b = true) (G.Adj i))\n  symm := by\n    constructor\n    intro i j\n    refine Fin.cases ?_ (fun i => ?_) i <;>\n      refine Fin.cases ?_ (fun j => ?_) j\n    · exact id\n    · exact id\n    · exact id\n    · exact G.symm.symm i j\n  loopless := by\n    constructor\n    intro i\n    refine Fin.cases ?_ (fun i => ?_) i\n    · exact id\n    · exact G.irrefl\n\ndef ThresholdMasterIdentity.Creation.graph :\n    {n : ℕ} → ThresholdMasterIdentity.Creation n → SimpleGraph (Fin (n + 1))\n  | _, .singleton => ⊥\n  | _, .adjoin b c => ThresholdMasterIdentity.extend b c.graph\n\ndef ThresholdMasterIdentity.isThreshold {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ (n : ℕ) (c : ThresholdMasterIdentity.Creation n), Nonempty (G ≃g c.graph)\n\n/-- The real characteristic roots counted with algebraic multiplicities. -/\nnoncomputable def ThresholdMasterIdentity.degreeSpectrum {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Multiset ℝ :=\n  (G.degMatrix ℝ).charpoly.roots\n\ndef ThresholdMasterIdentity.allOnes (V : Type) : Matrix V V ℝ :=\n  Matrix.of fun _ _ => 1\n\ndef wishpool_target_prop : Prop :=\n  ((∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∀ x ∈ ThresholdMasterIdentity.degreeSpectrum G, ∃ z : ℤ, x = (z : ℝ)) ∧\n    (∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n      (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ThresholdMasterIdentity.isThreshold H → H.Connected →\n          ThresholdMasterIdentity.degreeSpectrum G = ThresholdMasterIdentity.degreeSpectrum H →\n            Nonempty (G ≃g H))) ↔\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ThresholdMasterIdentity.isThreshold G → G.Connected →\n        ∃ α β γ : ℝ, G.degMatrix ℝ =\n          α • G.lapMatrix ℝ + β • ThresholdMasterIdentity.allOnes V +\n            γ • (1 : Matrix V V ℝ))\n",
+    "state": "preparing",
+    "target_digest": "55efd48a268af8f7fc55ff47106488d45f72ebfe113ab91481b71a4ba9b9c5e5"
+  },
+  "target_id": "proposition"
+}

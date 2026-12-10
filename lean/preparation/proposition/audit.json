@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold and connected predicates exclude the empty graph. A finite graph can be relabeled on Fin of its order, so base-universe binders suffice for the stated graph class.",
+      "clause": "finite-simple-domain",
+      "conclusion": "The graph hypotheses select the domain of each universal assertion. The integrality block here supplies the exact binders repeated for the affine side.",
+      "definitions": "SimpleGraph uses loopless symmetric adjacency for an undirected simple graph. Fintype supplies the finite set of vertices indexing the matrix.",
+      "dependencies": "These graph and matrix indexing interfaces are provided by the sole import Mathlib.",
+      "hypotheses": "DecidableEq and DecidableRel permit finite matrix and graph operations. Finite simple graph data can be supplied with these instances classically.",
+      "nonvacuity": "The connected one-vertex graph is admitted by the creation rule and supplies a finite simple graph in the domain.",
+      "quantifiers": "Every quantified integrality instance supplies a finite vertex type and a simple graph on it. The spectral comparison has two such independent types, and the affine clause repeats the same finite domain.",
+      "scope_and_credit": "The finite simple domain comes from the threshold-graph definition in Section 1. Section 2 supplies the connected convention for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero additions yield a singleton on Fin 1. The type Fin (n+1) always has a vertex. A disconnected intermediate can become connected at a later dominating addition.",
+      "clause": "threshold-creation",
+      "conclusion": "Nonempty of the graph isomorphism realizes the manuscript’s up-to-isomorphism definition of a threshold graph.",
+      "definitions": "Creation.graph starts with the empty edge relation on Fin 1. Extend places the new vertex at zero, preserves old adjacency on shifted labels and joins the new vertex to every old vertex exactly for true.",
+      "dependencies": "Fin.cases and Mathlib SimpleGraph provide the finite labeling and a loopless, symmetric relation. The creation constructors and predicate are local to Target.",
+      "hypotheses": "A Bool records each isolated or dominating addition. Connectedness is required by the assertions on the final graph, while creation allows either bit at each step.",
+      "nonvacuity": "Adding an isolated vertex followed by a dominating vertex to a singleton constructs the connected three-vertex path.",
+      "quantifiers": "The predicate asks for existence of an addition count n, a creation witness of that count, and an isomorphism from the graph to its realization.",
+      "scope_and_credit": "Section 1, pp. 1–2, provides the creation rule. Target credits the TrureTuring revision for the implementation of the creation model in its header.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All dimensions coincide for every G. The all-ones matrix and identity have different off-diagonal behavior when the order is at least two.",
+      "clause": "matrix-notation",
+      "conclusion": "The symbols in the manuscript’s equality correspond entry by entry to G.degMatrix ℝ, G.lapMatrix ℝ, ThresholdMasterIdentity.allOnes V and (1 : Matrix V V ℝ).",
+      "definitions": "SimpleGraph.degMatrix is diagonal with vertex degree entries, lapMatrix is Deg minus the adjacency matrix, allOnes V is Matrix.of with all entries one, and the typed matrix one is the identity.",
+      "dependencies": "The matrix API comes from Mathlib. Target lines 52–53 construct J directly using Matrix.of fun _ _ => 1.",
+      "hypotheses": "The graph supplies the finite and decidable instances for Mathlib’s degree and Laplacian matrices. The affine formula uses real scalars and square real matrices with common indices.",
+      "nonvacuity": "On the three-vertex path these symbols refer to concrete matrices of size three, with distinct degrees at the center and the leaves.",
+      "quantifiers": "For each eligible graph the displayed matrices are indexed by its one finite vertex type on both rows and columns. The graph controls the coefficients in the identity.",
+      "scope_and_credit": "Section 2, p. 4, names Deg and defines L using A. Sections 7.2 and 13.4 exhibit the same J and I convention and distinguish the distance Laplacian from ordinary L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated degrees produce repeated roots, and the one-vertex graph has the singleton spectrum containing zero.",
+      "clause": "root-multiset",
+      "conclusion": "The body (G.degMatrix ℝ).charpoly.roots records the multiset of roots, including repetitions, as required by the manuscript.",
+      "definitions": "The matrix is diagonal over ℝ, so its characteristic polynomial splits into real linear factors. Its roots with algebraic multiplicity give the entire eigenvalue multiset.",
+      "dependencies": "Mathlib supplies Matrix.charpoly and Polynomial.roots. The upstream pinned file independently uses the same spectrum definition and identifies it with the degree multiset.",
+      "hypotheses": "Finiteness and decidability of the vertex type and adjacency give the matrix data. Real diagonal degree entries guarantee that a complex eigenvalue branch need not be introduced.",
+      "nonvacuity": "Every graph in the class has positive order. The split monic polynomial has one root counted with multiplicity per vertex, yielding a nonempty multiset.",
+      "quantifiers": "For each graph the spectrum is a multiset in the real scalar domain. Membership is used for integrality, and equality of two whole multisets is used for determination.",
+      "scope_and_credit": "The survey supplies the notion of degree matrix in Section 2. The frozen manuscript spells out the standard spectral construction for this specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots still meet the pointwise membership assertion. The one-vertex graph has degree zero and is covered.",
+      "clause": "integrality",
+      "conclusion": "This is the first conjunct of the left-hand side. It expresses all eigenvalues being integral throughout the connected class.",
+      "definitions": "Membership in degreeSpectrum refers to a root of the degree-matrix characteristic polynomial. The equation x = (z : ℝ) expresses the intended integer-valued real eigenvalue.",
+      "dependencies": "The real root multiset and integer cast come from the target and Mathlib. No additional integrality hypothesis appears.",
+      "hypotheses": "The implication assumes both isThreshold G and G.Connected for each finite simple graph G before asserting integrality.",
+      "nonvacuity": "The connected singleton spectrum contains zero, so the quantifier over roots has a concrete instance.",
+      "quantifiers": "The Lean assertion universally quantifies the graph and the members x of its degree-root multiset. The integer witness z is existential for each such x.",
+      "scope_and_credit": "The phrase “always-integral” belongs to the survey authors’ criterion on p. 18. The manuscript expands it for the degree matrix named on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different orders cannot give equal spectra because the split characteristic polynomials contribute one root per vertex. Different vertex types of equal order remain allowed.",
+      "clause": "spectral-determination",
+      "conclusion": "The second left-hand conjunct says equality of the degree-matrix spectra with multiplicities implies isomorphism.",
+      "definitions": "The multiset equality compares real degree spectra and retains all repeated roots. Nonempty (G ≃g H) means existence of an adjacency-preserving graph isomorphism.",
+      "dependencies": "Mathlib provides the graph isomorphism type. The target uses equality in Multiset ℝ as the spectral premise.",
+      "hypotheses": "G and H each must be finite, threshold and connected. Equality of their root multisets is the final hypothesis of the isomorphism implication.",
+      "nonvacuity": "Equal spectra are realized by any graph compared with itself or with a separately labeled isomorphic copy.",
+      "quantifiers": "Lean quantifies V and W and their graphs independently. There is no common order or common vertex-type assumption before the equality of spectra.",
+      "scope_and_credit": "The manuscript specifies the degree-matrix case of “spectrally determining” in Conjecture 13.9. A general predictor for other matrices is Open Problem 15.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is allowed. In order at least two J and I differ off the diagonal, and the upstream obstruction already occurs on three vertices.",
+      "clause": "affine-form",
+      "conclusion": "The universal right-hand side requires exact equality of matrices for the graph-dependent choice of coefficients.",
+      "definitions": "The expression on the right uses the ordinary graph Laplacian and the all-ones and identity matrices of the same size as the degree matrix.",
+      "dependencies": "Real scalar multiplication and matrix addition use Mathlib. Target supplies the local all-ones definition and uses the standard matrix identity.",
+      "hypotheses": "Connectedness and the threshold predicate appear before the coefficient existential for each graph. No uniformity over graph orders or labels is assumed.",
+      "nonvacuity": "The domain includes the connected three-vertex path, whose degree matrix yields the meaningful affine-existence obstruction in the fixed declaration.",
+      "quantifiers": "Every finite connected threshold graph is quantified before the existential real α, β, γ. The triple may therefore vary with the graph.",
+      "scope_and_credit": "The displayed form comes from Conjecture 13.9. Its cited Proposition 7.3 has the coefficient 2n on I, which supports graph-dependent coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The connected convention applies on each side. The equality of multisets preserves multiplicities, and the graph-dependent existential also applies to the connected counterexample.",
+      "clause": "biconditional",
+      "conclusion": "The outer ↔ preserves both directions in the positive target. The registered upstream result directly proves the negation by ruling out the implication from the conjunction to the affine form.",
+      "definitions": "The three blocks use a common threshold predicate, connectedness, and the same real degree matrix throughout. DegreeSpectrum and allOnes denote the objects defined above the proposition.",
+      "dependencies": "The standalone proposition is built using Mathlib and local definitions. A separate pinned TrureTuring theorem supplies the disproof through the adapter in Solution.lean.",
+      "hypotheses": "Finiteness, threshold and connectedness bind the graphs independently in each block. The only extra premise for spectral determination is equality of multisets.",
+      "nonvacuity": "The domain has a singleton and connected threshold graphs of higher order, including the three-vertex path used upstream.",
+      "quantifiers": "Both sides are closed graph-class predicates. The two universal statements on the left form one conjunction, and the right is one universal assertion with inner coefficient witnesses.",
+      "scope_and_credit": "Manna, Mandal and Tura proposed the general criterion. The target registers its degree-matrix instance, and the fixed Lean source gives the later disproof and credits classical degree reconstruction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3939c34d5afa25859094185b54ca5c4c54f9a0406b5ec66e7ebfc8513418f83b",
+  "repository": "lean4human/L4H-20261210-082725-7005-ThresholdMasterIdentityDegreeMatrix",
+  "reviewer_operation": "site-review-gxB3G3zk0-buVeFK7-4BW2P1YPTDaiHsMa1H_d7Q7nE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete frozen manuscript against the positive Lean proposition, the creation rule in Section 1, the connected convention and matrices in Section 2, Proposition 7.3 and the wording of Conjecture 13.9. The clauses cover the class, degree spectrum with multiplicities, the two left-hand properties, the per-graph real affine identity and the full biconditional. Both language fields preserve these obligations. The known negation and the separate Open Problem 15.6 have distinct source attributions.",
+  "source_digest": "c0c729930218bd522b2fe892242bfa22eaac2900f8b9d1bef4c5d13de42d971b",
+  "target_id": "proposition"
+}
