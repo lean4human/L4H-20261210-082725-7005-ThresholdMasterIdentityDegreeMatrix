@@ -4,7 +4,9 @@ import D5.S3.Combinatorics.SpectralGraph.MannaMandalTuraDegreeMatrixRefutation
 
 open SimpleGraph
 
-open private MannaMandalTuraDegreeMatrix.Creation MannaMandalTuraDegreeMatrix.Creation.graph
+open private MannaMandalTuraDegreeMatrix.Creation
+  MannaMandalTuraDegreeMatrix.Creation.singleton MannaMandalTuraDegreeMatrix.Creation.adjoin
+  MannaMandalTuraDegreeMatrix.Creation.graph
   from D5.S3.Combinatorics.SpectralGraph.MannaMandalTuraDegreeMatrixRefutation
 
 private theorem toUpstreamCreation {n : ℕ} (code : ThresholdMasterIdentity.Creation n) :
@@ -12,10 +14,11 @@ private theorem toUpstreamCreation {n : ℕ} (code : ThresholdMasterIdentity.Cre
       MannaMandalTuraDegreeMatrix.Creation.graph copy = code.graph := by
   induction code with
   | singleton =>
-      exact ⟨.singleton, rfl⟩
+      exact ⟨MannaMandalTuraDegreeMatrix.Creation.singleton, rfl⟩
   | adjoin bit prior ih =>
       obtain ⟨copy, hcopy⟩ := ih
-      exact ⟨.adjoin bit copy, congrArg (ThresholdMasterIdentity.extend bit) hcopy⟩
+      exact ⟨MannaMandalTuraDegreeMatrix.Creation.adjoin bit copy,
+        congrArg (ThresholdMasterIdentity.extend bit) hcopy⟩
 
 private theorem fromUpstreamCreation {n : ℕ} (code : MannaMandalTuraDegreeMatrix.Creation n) :
     ∃ copy : ThresholdMasterIdentity.Creation n,
